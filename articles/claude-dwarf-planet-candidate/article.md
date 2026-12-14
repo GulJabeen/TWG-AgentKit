@@ -343,8 +343,6 @@ Maybe the next big scientific breakthrough doesn't need new data. It needs a new
 
 **Want the research?** Comment **DWARF** on my reel and I'll send you the guide: Nolan's original prompt, shift and stack explained with the firefly drawings, the full MIT story, what's confirmed vs estimated, and a list of free telescope archives you can open today.
 
-[REEL LINK — add after posting]
-
 If this helped, follow me here and on Instagram (@techwithgul.ai) for AI explained simply, and subscribe to my newsletter, **Weekly AI Signal**, for one clear AI story every week.
 
 *I'm Gul, Director of AI Engineering and founder of Tech With Gul, helping you understand AI and use it responsibly.*
