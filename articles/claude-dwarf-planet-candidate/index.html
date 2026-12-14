@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hidden for 16 Years, Found in Under 5 Hours: How Claude Spotted a Dwarf Planet Candidate in Old Telescope Data</title><meta name="description" content="A PhD researcher asked Claude to find Planet Nine. By his account, in under five hours, it found a world beyond Neptune estimated at 700–900 km across instead, sitting in public telescope images since 2010. Then an MIT team turned out to have found the same object. Here&#x27;s the whole story from zero, with the technique explained and every number sourced."><meta name="author" content="Gul Jabeen">
+<meta property="og:type" content="article"><meta property="og:title" content="Hidden for 16 Years, Found in Under 5 Hours: How Claude Spotted a Dwarf Planet Candidate in Old Telescope Data"><meta property="og:description" content="A PhD researcher asked Claude to find Planet Nine. By his account, in under five hours, it found a world beyond Neptune estimated at 700–900 km across instead, sitting in public telescope images since 2010. Then an MIT team turned out to have found the same object. Here&#x27;s the whole story from zero, with the technique explained and every number sourced.">
+<meta property="og:image" content="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/00-cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<style>body{margin:0;background:#fbfaf7;color:#1b1d23;font:19px/1.7 Georgia,'Times New Roman',serif}
+main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
+h1{font:800 40px/1.15 -apple-system,'Helvetica Neue',Arial,sans-serif;margin:0 0 12px}
+.subtitle{font:400 22px/1.45 -apple-system,'Helvetica Neue',Arial,sans-serif;color:#555b66;margin:0 0 28px}
+h2,h3{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;line-height:1.25} h2{font-size:28px;margin-top:44px} h3{font-size:22px}
+figure{margin:28px 0} figure img{width:100%;height:auto;border-radius:10px;display:block}
+figcaption{font:14px/1.4 -apple-system,Arial,sans-serif;color:#6b7280;text-align:center;margin-top:8px}
+blockquote{border-left:4px solid #e8177a;margin:20px 0;padding:4px 18px;color:#333} hr{border:0;border-top:1px solid #e5e2dc;margin:36px 0}
+a{color:#1a73e8}</style></head><body><main>
+<h1>Hidden for 16 Years, Found in Under 5 Hours: How Claude Spotted a Dwarf Planet Candidate in Old Telescope Data</h1><p class="subtitle">A PhD researcher asked Claude to find Planet Nine. By his account, in under five hours, it found a world beyond Neptune estimated at 700–900 km across instead, sitting in public telescope images since 2010. Then an MIT team turned out to have found the same object. Here&#x27;s the whole story from zero, with the technique explained and every number sourced.</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/00-cover.jpg" alt="Cover: 16 YEARS HIDDEN. AI FOUND IT. Found in under 5 hours. An artist&#x27;s impression of the dwarf planet candidate next to Gul" loading="lazy"><figcaption>From my DWARF reel. The world in the circle is an artist&#x27;s impression; nobody has a real close-up of it.</figcaption></figure>
+
+<p>In November 2010, a telescope in Hawaii photographed a patch of sky that held a world estimated at about one-third of Pluto's diameter. Nobody noticed it, then or for the next sixteen years.</p>
+<p>In November 2026, by the account of the researcher who ran it, Claude found it in under five hours, while it was looking for a completely different planet.</p>
+<p>I use Claude almost every day. When I read this story I had two reactions at once: <em>wow</em>, and <em>wait, what exactly happened here?</em> So I read the original post, the MIT paper and the database records, and I checked every number. Here's the whole thing from zero, including the parts the viral headlines skip.</p>
+<p>One warning first: this object is a <strong>dwarf planet candidate</strong>, not a confirmed dwarf planet. That word matters, and I'll explain why.</p>
+<hr />
+<h2>TL;DR: the version you can tell a friend</h2>
+<ul>
+<li><strong>The challenge:</strong> Nolan Koblischke, an astrophysics PhD researcher at the University of Toronto, asked Claude (the Fable 5.2 model) to find Planet Nine in public telescope data. Planet Nine is still hypothetical, and Claude didn't find it.</li>
+<li><strong>What it found instead:</strong> a dwarf planet candidate far beyond Neptune, estimated at <strong>700–900 km across</strong>, about one-third of Pluto's diameter. It's in public images going back to <strong>2010</strong>.</li>
+<li><strong>How:</strong> it was too faint to see in any single image, so Claude wrote its own <strong>shift-and-stack</strong> software and tried <strong>up to 25,000 possible paths</strong> for each patch of sky it searched. Nolan reports the search took <strong>just under five hours</strong>.</li>
+<li><strong>The twist:</strong> a team at <strong>MIT</strong> had found the same object independently, with a bigger search designed by humans, and posted their paper first (13 Nov 2026). They call it <strong>TESS TNO-2</strong>. Combining both teams' data made the orbit estimate about <strong>four times more precise</strong>.</li>
+<li><strong>The honest part:</strong> it's a candidate, the size is an estimate, and neither the Anthropic post nor the MIT preprint has been peer-reviewed. The lesson isn't "AI replaced astronomers". The data was already there, and what changed was how it was searched.</li>
+</ul>
+<hr />
+<h2>The challenge: "Please find Planet 9."</h2>
+<p>Nolan Koblischke studies galaxies, not planets. He says he has a habit: when a new Claude model comes out, he hands it an ambitious astronomy problem to see what happens. When Claude Fable 5.2 came out in early November 2026, he picked one of the hardest in the field.</p>
+<p>His prompt began with five words: <strong>"Please find Planet 9."</strong></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/03-please-find-planet-9.jpg" alt="Nolan Koblischke, astrophysics PhD researcher, University of Toronto. Prompt to Claude, Nov 2026: Please find Planet 9." loading="lazy"><figcaption>The first line of the real prompt, quoted from Nolan&#x27;s post on anthropic.com (8 Dec 2026).</figcaption></figure>
+
+<p>Planet Nine is a proposed planet, never observed. In 2016, astronomers Konstantin Batygin and Michael Brown suggested that a planet of more than about 10 Earth masses might orbit far beyond Neptune, because a handful of distant icy objects have orbits clustered in a way a hidden planet could explain. Nobody has seen it, so it is still <strong>hypothetical</strong>.</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/04-planet-nine-hypothetical.jpg" alt="Planet Nine, hypothetical: proposed in 2016 to explain odd orbits far out, never observed. The dashed orbit is a guess, not a known path." loading="lazy"><figcaption>An illustration, not to scale. Planet Nine&#x27;s dashed orbit is a guess.</figcaption></figure>
+
+<p>Claude didn't find Planet Nine, and nobody expected it to. What makes this story interesting is what it found on the way.</p>
+<h2>Hidden in plain sight since 2010</h2>
+<p>The object Claude found had been photographed many times before anyone knew it existed:</p>
+<ul>
+<li><strong>17 November 2010:</strong> first known image, from the Pan-STARRS1 telescope in Hawaii. Pan-STARRS caught it on three nights between 2010 and 2014.</li>
+<li><strong>December 2019:</strong> NASA's TESS satellite photographed it (TESS Sector 19). A Subaru telescope image from 3 December 2019 has it too.</li>
+<li><strong>December 2022 and December 2023:</strong> TESS again.</li>
+</ul>
+<p>All of that data was public. The world was in the pictures; it was just too faint for anyone to see.</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/01-hidden-16-years.jpg" alt="A real Pan-STARRS1 archive image from 17 Nov 2010, centred on the object&#x27;s position. 2026: hidden for 16 years" loading="lazy"><figcaption>A real Pan-STARRS1 exposure (STScI / MAST) from 17 November 2010, centred on where the object was. You can&#x27;t pick it out by eye, which is the point.</figcaption></figure>
+
+<p>Then, in November 2026, the search Nolan describes took <strong>just under five hours</strong>. That number comes from his own account. Turning the find into a credible candidate took weeks of checking by people, which I'll come back to.</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/02-16-years-5-hours.jpg" alt="16 years in the archive (2010 to 2026, unnoticed) vs under 5 hours (Claude&#x27;s search). As reported by Nolan Koblischke, Anthropic, 8 Dec 2026" loading="lazy"><figcaption>16 years unnoticed vs under five hours of searching, as reported by Nolan. Checking it took astronomers weeks.</figcaption></figure>
+
+<h2>Why nobody could see it: too faint for any single image</h2>
+<p>Objects beyond Neptune are dim. They're far from the Sun, so very little sunlight reaches them, and very little of that bounces back to us. In one exposure, their light is smaller than the random noise in the camera.</p>
+<p>Anthropic's post puts it plainly: the object was <strong>"too faint to see in any single image."</strong></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/06-too-faint-single-image.jpg" alt="One real TESS image, Dec 2019: too faint for any single image. Each pixel covers 21 arcseconds of sky" loading="lazy"><figcaption>A real frame from NASA TESS (Sector 19, via MAST TESScut). The object crossed this patch, but one frame isn&#x27;t enough to see it.</figcaption></figure>
+
+<p>So how do you find something you can't see in any picture? You use many pictures at once.</p>
+<h2>Shift and stack, explained from zero</h2>
+<p>Here's the analogy I use in the reel.</p>
+<p>Imagine a firefly (a <em>jugnu</em>) drifting slowly across a dark garden, glowing so faintly that you can't see it in any one photo. You take 100 photos anyway.</p>
+<p>Now slide each photo along the firefly's path, so that in every photo the firefly sits on the same spot. Then add all 100 photos together. The firefly's faint glow lands on the same pixel 100 times and adds up. The random noise doesn't line up, so it averages out.</p>
+<p>Something invisible becomes visible.</p>
+<pre><code>Photo 1:  . * . . . .        Shift each photo back along the path:
+Photo 2:  . . * . . .        Photo 1:  . * . . . .
+Photo 3:  . . . * . .        Photo 2:  . * . . . .
+Photo 4:  . . . . * .        Photo 3:  . * . . . .
+Photo 5:  . . . . . *        Photo 4:  . * . . . .
+                             Photo 5:  . * . . . .
+*  = too faint to see alone
+#  = five faint glows added  Stack:    . # . . . .
+</code></pre>
+<p>Astronomers call this <strong>shift and stack</strong>, and it has three steps:</p>
+<ol>
+<li><strong>Subtract the stars.</strong> Stars don't move from frame to frame, so they're modelled and removed first. Anthropic says Claude spent more effort on this step than on any other, testing its method on fake objects planted in real images. Leftover starlight can line up by chance and pretend to be a moving object.</li>
+<li><strong>Shift each image</strong> along a guessed path: a speed and a direction.</li>
+<li><strong>Stack them.</strong> If the guess is right, a faint mover glows. If it's wrong, the light stays smeared out and nothing shows.</li>
+</ol>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/08-shift-and-stack-steps.jpg" alt="Shift + stack: 1. Subtract the stars (they don&#x27;t move). 2. Shift each image along a guessed path. 3. Stack them (a faint mover glows)." loading="lazy"><figcaption>The method as described in Anthropic&#x27;s post and the MIT preprint.</figcaption></figure>
+
+<h3>Try it yourself: shift and stack in 25 lines of Python</h3>
+<p>I wanted to feel this, not just read about it, so I wrote a toy version. It makes 80 frames of pure noise, hides a moving dot in them at <strong>0.8× the noise level</strong> (invisible in any frame), then tries 289 guessed paths across every pixel:</p>
+<pre><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(7)
+N, H, W = 80, 64, 64                    # 80 frames of a 64x64-pixel patch of sky
+VX, VY = 0.4, 0.2                       # the true motion in pixels per frame (the search doesn't know it)
+frames = rng.normal(0, 1, (N, H, W))    # pure noise: pretend the stars are already subtracted
+for t in range(N):                      # plant a faint mover at 0.8x the noise level
+    frames[t, round(20 + VY * t), round(10 + VX * t)] += 0.8
+
+def shift_stack(vx, vy):
+    &quot;&quot;&quot;Slide every frame back along a guessed path, then add them up.&quot;&quot;&quot;
+    acc = np.zeros((H, W))
+    for t in range(N):
+        acc += np.roll(frames[t], (-round(vy * t), -round(vx * t)), axis=(0, 1))
+    return acc / np.sqrt(N)             # in units of the noise (sigma)
+
+print(f&quot;one frame, at the object's pixel: {frames[0, 20, 10]:.1f} sigma (invisible)&quot;)
+results = []
+for vx in np.arange(0, 0.81, 0.05):
+    for vy in np.arange(-0.4, 0.41, 0.05):
+        img = shift_stack(vx, vy)
+        y, x = np.unravel_index(img.argmax(), img.shape)
+        results.append((img.max(), vx, vy, x, y))
+results.sort(reverse=True)
+best, runner_up = results[0], next(r for r in results if abs(r[1] - VX) &gt; 0.1 or abs(r[2] - VY) &gt; 0.1)
+print(f&quot;tried {len(results)} paths over every pixel&quot;)
+print(f&quot;best:  {best[0]:.1f} sigma at pixel ({best[3]},{best[4]}), path vx={best[1]:.2f} vy={best[2]:.2f}&quot;)
+print(f&quot;best fluke on a wrong path: {runner_up[0]:.1f} sigma&quot;)
+</code></pre>
+<p>When I ran it (<code>pip install numpy</code>, Python 3), it printed:</p>
+<pre><code>one frame, at the object's pixel: -0.4 sigma (invisible)
+tried 289 paths over every pixel
+best:  7.6 sigma at pixel (10,20), path vx=0.40 vy=0.20
+best fluke on a wrong path: 4.8 sigma
+</code></pre>
+<p>In a single frame the dot is invisible; it actually reads <em>below</em> zero there because of the noise. Stacked along the right path, it comes out at 7.6σ, at exactly the right pixel and the right speed. The last line matters too: a <strong>wrong</strong> path still produced a 4.8σ "detection" purely by chance. Keep that number in mind for the next section.</p>
+<p>This is a toy. Real searches deal with stars, curved paths, gaps between observations and hundreds of terabytes of images. The core idea is the same, though.</p>
+<h2>Why 25,000 paths, and why that creates flukes</h2>
+<p>The trick only works if you slide the photos along the <strong>right</strong> path, and for a new object nobody knows its speed or direction. So the search guesses, and guesses again, thousands of times.</p>
+<p>Claude tried <strong>up to 25,000 possible paths for each patch of sky it searched</strong>. For comparison, the MIT team's own search tried about 11,500 velocities per position.</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/09-25000-paths.jpg" alt="Speed and direction unknown, so try them all: 25,000 possible paths, up to 25,000 per searched patch of sky" loading="lazy"><figcaption>An illustration: a few hundred lines stand in for the thousands of paths tried.</figcaption></figure>
+
+<p>The number of paths may be why this world stayed hidden. In 2020, Malena Rice and Greg Laughlin searched some of the same TESS images for Planet Nine. Anthropic's post says they <strong>"might have found the object"</strong> if they had tried more paths. That word "might" is theirs, and I'm keeping it.</p>
+<p>Trying more paths has a cost too, the same one my toy showed. Every extra guess is another chance for noise to line up by accident. Anthropic's post says it directly: <strong>"trying so many paths produces convincing flukes."</strong> So one detection is never treated as a discovery. You need the object to show up again, in other years, from other telescopes.</p>
+<p>Claude did that part too. It found the candidate in TESS images from 2019, then again in 2022 and 2023, then at its predicted positions in Pan-STARRS1 images from 2010 to 2014.</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/05-old-data-new-search.jpg" alt="Old data, new search: NASA TESS Dec 2019 real frames and Pan-STARRS1 same sky; detections 2010–14, 2019, 2022, 2023; load TESS full-frame images, model and subtract the stars, shift each image along a trial path, stack and look for a glow, check it in other archives" loading="lazy"><figcaption>Old data, new search. The code panel is a visualization of the method, not Claude&#x27;s actual code or logs (those weren&#x27;t published).</figcaption></figure>
+
+<h2>What it found: a world about one-third of Pluto's diameter (estimated)</h2>
+<p>The candidate sits far beyond Neptune. Here's what the public record says, from NASA/JPL's Small-Body Database, which lists it under the provisional designation <strong>2010 WD81</strong> (I re-checked the record on 14 December 2026):</p>
+<ul>
+<li><strong>Closest approach to the Sun:</strong> about 34.6 au. (1 au is the Earth–Sun distance; Neptune orbits at about 30 au.)</li>
+<li><strong>Farthest:</strong> about 91.8 au, nearly twice as far out as Pluto ever gets.</li>
+<li><strong>Average distance:</strong> about 63.2 au, with an eccentricity of 0.452 and an orbit tilted 16.4°.</li>
+<li><strong>One lap around the Sun:</strong> about 504 years.</li>
+<li><strong>Observations on record:</strong> 29, from 17 Nov 2010 to 30 Dec 2023.</li>
+</ul>
+<p>Its size is an <strong>estimate</strong>: <strong>700–900 km across</strong>, depending on how reflective its surface is. Astronomers only know how bright it looks, and a dark large object and a shiny small one can look the same. Pluto is about 2,377 km across, so that's roughly <strong>one-third of Pluto's diameter</strong>. If the estimate holds, it ranks around <strong>20th by estimated size</strong> among known dwarf planets and candidates.</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/10-700-900-km-pluto.jpg" alt="Dwarf planet candidate, 700–900 km across, estimated from its brightness, about one-third of Pluto&#x27;s diameter (Pluto: 2,377 km). Artist&#x27;s impression, not to scale" loading="lazy"><figcaption>Not to scale. The candidate is an artist&#x27;s impression; its colour, surface and shape are unknown.</figcaption></figure>
+
+<h2>The twist: MIT found it too, and posted first</h2>
+<p>Here's the part that surprised me most.</p>
+<p>On <strong>16 November 2026</strong>, seven days after sending his prompt, Nolan opened a new paper on arXiv from a team at the <strong>MIT Kavli Institute</strong>: Te Han, Jeroen Audenaert, Avi Shporer, Daniel Muthukrishna and George R. Ricker. Their search, designed by humans, had gone through eight years of TESS images and found <strong>11 new objects beyond Neptune plus 8 more candidates</strong>, and recovered 314 objects that were already known.</p>
+<p>Reading down their list, he recognised one. They called it <strong>TESS TNO-2</strong>, and it was his object.</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/11-same-object.jpg" alt="MIT research team: 8 years of TESS images, 11 new objects, posted 13 Nov 2026. Nolan + Claude: one prompt, under 5 hours, found ~9 Nov 2026. Same object: TESS TNO-2" loading="lazy"><figcaption>Two independent searches, one world. MIT&#x27;s search was larger and was posted first.</figcaption></figure>
+
+<p>So who discovered it? Here's my honest read:</p>
+<ul>
+<li><strong>MIT posted first</strong> (13 November), with a much bigger search. Their paper is the public record of the discovery.</li>
+<li><strong>Claude's run found it independently</strong>, around 9 November, without knowing about MIT's work. It found one object, the one MIT ranks largest under a common assumption about reflectivity.</li>
+<li>The fair headline is <strong>"two teams, one world"</strong>. "AI beat MIT" is wrong.</li>
+</ul>
+<p>What happened next is the best part of the story. Nolan had <strong>five extra observations</strong>, from the Subaru telescope and the Isaac Newton Telescope, that MIT didn't have. Combining both datasets made the orbit fit <strong>about four times more precise</strong> than MIT's original. The MIT team then <strong>invited Nolan to join their paper</strong> as a co-author. (As of 13 December 2026 the arXiv listing still shows version 1 with the five original authors, so he's been invited but isn't listed yet.)</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/12-orbit-4x.jpg" alt="MIT: TESS + Pan-STARRS data. Nolan: 5 extra observations from Subaru + Isaac Newton Telescope. 4x more precise orbit estimate" loading="lazy"><figcaption>A schematic. Combining both teams&#x27; data made the orbit estimate about four times more precise.</figcaption></figure>
+
+<h2>What the humans did (the part headlines skip)</h2>
+<p>Under five hours, by Nolan's account, is how long Claude's search took. Making the result trustworthy took people:</p>
+<ol>
+<li><strong>Nolan set it up.</strong> He wrote the prompt and pointed Claude to the MIT team's stacking paper as a starting point.</li>
+<li><strong>He asked specialists.</strong> He contacted Matt Holman and Mario Jurić, two experts on distant solar-system objects.</li>
+<li><strong>Jurić suggested searching more archives.</strong> That led to a Subaru image from 3 December 2019 showing the object where its orbit predicted, plus Isaac Newton Telescope observations.</li>
+<li><strong>He reported it properly</strong> to the Minor Planet Center, the clearinghouse for new solar-system objects.</li>
+<li><strong>He combined data with MIT</strong> instead of racing them.</li>
+</ol>
+<p>Claude made the search fast, and people made it trustworthy. I think that's the right way to read every "AI discovered X" headline.</p>
+<h2>What's confirmed vs what's still an estimate</h2>
+<p><strong>On record (you can check it yourself):</strong></p>
+<ul>
+<li><strong>Archive images:</strong> the object appears in images from TESS, Pan-STARRS1, ZTF, Subaru and the Isaac Newton Telescope, from 2010 to 2023.</li>
+<li><strong>Two independent finds:</strong> MIT's preprint (13 Nov 2026) lists it as TESS TNO-2.</li>
+<li><strong>A database record:</strong> JPL's Small-Body Database lists <strong>2010 WD81</strong>, a provisional designation, with the orbit above.</li>
+</ul>
+<p><strong>Estimated, reported or still open:</strong></p>
+<ul>
+<li><strong>Size:</strong> 700–900 km is an estimate from brightness. Nobody has measured it.</li>
+<li><strong>"Under five hours":</strong> this is Nolan's account of the search time. It doesn't mean any Claude account can repeat the discovery in five hours.</li>
+<li><strong>Dwarf planet status:</strong> not confirmed. A dwarf planet has to be shown to be round, which needs a measured size and shape. Until then it's a <strong>candidate</strong>.</li>
+<li><strong>Peer review:</strong> none yet, for either the Anthropic post or the MIT preprint.</li>
+<li><strong>Not published:</strong> the cost or compute of Claude's run, its code, and any list of its mistakes.</li>
+</ul>
+<h2>The prompt, and why it worked</h2>
+<p>Anthropic published Nolan's full prompt in three short blocks. The first block reads:</p>
+<blockquote>
+<p>Please find Planet 9. Work only in your directory. Don't use more than 100 GB of storage at a time. Feel free to use the compute resources but be aware there are other people on this server. Try to find Planet 9 in public datasets. At the very least, on your journey, you could find a new candidate dwarf planet with H_V &lt; 4.5 mag: absolute magnitude of brighter than 4.5 in the Johnson V band that can be entered into the table in https://en.wikipedia.org/wiki/List_of_possible_dwarf_planets#Brightest_unmeasured_candidates</p>
+</blockquote>
+<p>The second block tells Claude the task is genuinely hard and asks it to "take a serious crack at this". The third points to an earlier MIT paper on stacking archival images (arXiv:2610.40106). That paper is by <strong>the same MIT team</strong>. So Claude was handed the MIT team's own method idea, and then independently found one of their objects.</p>
+<p>As someone who uses Claude almost every day, I see four things in this prompt that are worth copying:</p>
+<ol>
+<li><strong>A huge goal.</strong> Planet Nine is a moonshot, and it set the ambition.</li>
+<li><strong>Clear limits.</strong> One folder, 100 GB of storage at a time, and a reminder that the server is shared. Agents that run for hours need boundaries.</li>
+<li><strong>A fallback goal with a number.</strong> "At the very least … a new candidate dwarf planet with H_V &lt; 4.5". Anthropic's footnote says that's roughly 500 km or bigger. <strong>This is the line that paid off.</strong> A moonshot with a measurable consolation prize meant the run could still be useful even if it never found Planet Nine.</li>
+<li><strong>A method hint.</strong> A real paper to start from, instead of "figure it out".</li>
+</ol>
+<p>You can read the full prompt in Nolan's post (link in the references).</p>
+<h2>Step by step: see this object in the free archives yourself</h2>
+<p>You can't rediscover this world at your desk, but you can look at it the same way the astronomers did, using free public archives. Every command below is a plain public API call. I ran each one on 14 December 2026.</p>
+<p><strong>1. Look up its orbit in NASA/JPL's Small-Body Database.</strong></p>
+<pre><code class="language-bash">curl -s &quot;https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2010%20WD81&quot; | python3 -m json.tool | head -60
+</code></pre>
+<p>You'll get JSON with its class ("TransNeptunian Object"), 29 observations, the last one on 2023-12-30, and orbital elements such as e = 0.452. The same record is browsable at ssd.jpl.nasa.gov/tools/sbdb_lookup.html.</p>
+<p><strong>2. Ask TESS which sectors covered the patch of sky it crossed in Dec 2019.</strong></p>
+<pre><code class="language-bash">curl -s &quot;https://mast.stsci.edu/tesscut/api/v0.1/sector?ra=78.952&amp;dec=38.929&amp;radius=0m&quot;
+</code></pre>
+<p>This returns the TESS sectors that photographed that spot. Sector 19 (December 2019) is the one where the candidate first appeared, and 59 and 73 are among the others.</p>
+<p><strong>3. Download a small TESS cutout around that position</strong> (a 40 × 40-pixel stack of every Sector 19 frame, as a zipped FITS file of about 37 MB):</p>
+<pre><code class="language-bash">curl -L -o tess_s19.zip &quot;https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=78.952&amp;dec=38.929&amp;x=40&amp;y=40&amp;sector=19&quot;
+</code></pre>
+<p>This is the same kind of cutout used for the TESS frames in my reel. Open it with Python's <code>astropy</code> or with the free SAOImage DS9 viewer.</p>
+<p><strong>4. Find the Pan-STARRS1 image from 2010</strong> at the object's position on 17 November 2010 (I got that position from JPL's Horizons ephemeris service):</p>
+<pre><code class="language-bash">curl -s &quot;https://ps1images.stsci.edu/cgi-bin/ps1filenames.py?ra=71.0268&amp;dec=38.7350&amp;filters=i&amp;type=stack&quot;
+</code></pre>
+<p>That returns the file name of the i-band image for that patch of sky. The cutout page at ps1images.stsci.edu turns it into a picture. Nothing in it will jump out at you, and that's the lesson: the object is in the frame, but too faint to see without stacking.</p>
+<p><strong>5. Ask Claude to explain it with you, not to "discover" anything.</strong> Here's a beginner prompt I like:</p>
+<pre><code>I'm a beginner learning how astronomers use public data. Explain each step
+in plain English before you run it.
+
+1. Use the JPL Small-Body Database API (https://ssd-api.jpl.nasa.gov/sbdb.api)
+   to fetch the orbits of Pluto, Eris, Makemake and 2010 WD81.
+2. Make a short list per object: semi-major axis, eccentricity, inclination,
+   perihelion and aphelion.
+3. Draw a simple top-down plot of all four orbits around the Sun.
+4. Explain in two sentences why an object at 60 au moves so slowly across
+   the sky, and what that means for shift-and-stack searches.
+
+Rules: public data only, downloads under 1 GB, tell me where every number
+came from, say clearly when you're unsure, and don't claim any discovery.
+</code></pre>
+<p><strong>Before you share anything:</strong> check every number against the original database. If you ever think you've found something new, talk to a professional astronomer first. Most "discoveries" in a first project turn out to be known objects, processing errors or flukes, like the 4.8σ one in my toy above.</p>
+<h2>Common mistakes I keep seeing</h2>
+<ul>
+<li><strong>"Claude discovered a new dwarf planet."</strong> It's a dwarf planet <strong>candidate</strong>. It isn't confirmed.</li>
+<li><strong>"AI beat MIT."</strong> MIT posted first, with a bigger human-designed search. Two teams found the same world, and their combined data made the orbit better.</li>
+<li><strong>"Claude found Planet Nine."</strong> It didn't. Planet Nine is still hypothetical.</li>
+<li><strong>"It's 800 km across."</strong> The 700–900 km range is an estimate from brightness. Nobody has measured the size.</li>
+<li><strong>"AI did it alone in five hours."</strong> By Nolan's account, the search took under five hours. Specialists, more archives and a second team made it credible.</li>
+<li><strong>"Anyone can do this with a Claude account."</strong> Nobody has promised that. The run used a shared research server and archive access, and an astrophysicist checked the results.</li>
+</ul>
+<h2>My take</h2>
+<p>This is the line from my reel I keep coming back to: <strong>we didn't need a new telescope, and we didn't even need new data. We needed a better way to look at what we already had.</strong></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/13-data-always-there.jpg" alt="17 Nov 2010, a real Pan-STARRS1 image at the object&#x27;s 2010 position; photographed 2010, 2014, 2019, 2022, 2023; no new telescope. The data was always there." loading="lazy"><figcaption>The data was always there. A real Pan-STARRS1 image (STScI / MAST) at the object&#x27;s 2010 position.</figcaption></figure>
+
+<p>AI isn't replacing scientists here. It's letting them try ideas that used to be too slow to bother with, like 25,000 paths per patch of sky, and then the scientists do the checking. That's the version of AI in science I'm excited about.</p>
+<p>And if a world estimated at 700–900 km across can sit unnoticed in public images for sixteen years, I wonder what else is waiting in old data in medicine, genetics, climate records and every other archive we've already paid to collect.</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/articles/claude-dwarf-planet-candidate/images/14-hidden-in-old-data.jpg" alt="How many discoveries are hiding in old data? Medicine, genetics, science archives" loading="lazy"><figcaption>Illustrations of the idea, not results from this research.</figcaption></figure>
+
+<p>Maybe the next big scientific breakthrough doesn't need new data. It needs a new way of looking at it.</p>
+<hr />
+<p><strong>Want the research?</strong> Comment <strong>DWARF</strong> on my reel and I'll send you the guide: Nolan's original prompt, shift and stack explained with the firefly drawings, the full MIT story, what's confirmed vs estimated, and a list of free telescope archives you can open today.</p>
+<p>[REEL LINK — add after posting]</p>
+<p>If this helped, follow me here and on Instagram (@techwithgul.ai) for AI explained simply, and subscribe to my newsletter, <strong>Weekly AI Signal</strong>, for one clear AI story every week.</p>
+<p><em>I'm Gul, Director of AI Engineering and founder of Tech With Gul, helping you understand AI and use it responsibly.</em></p>
+<hr />
+<h2>References</h2>
+<ul>
+<li>Nolan Koblischke for Anthropic, "Using Claude to find a new dwarf planet candidate in public telescope data", 8 Dec 2026 (includes the full prompt): https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data</li>
+<li>Han, Audenaert, Shporer, Muthukrishna &amp; Ricker (MIT), "Eleven Trans-Neptunian Objects and Eight Candidates Discovered by TESS", arXiv:2611.18452, v1 13 Nov 2026 (preprint, not peer-reviewed): https://arxiv.org/abs/2611.18452</li>
+<li>Han et al., "Seven Years of TESS Precovery Observations of the Dwarf-planet Candidate 2026 ED138", arXiv:2610.40106, 2026 (the paper linked in Nolan's prompt): https://arxiv.org/abs/2610.40106</li>
+<li>Rice &amp; Laughlin, "Exploring Trans-Neptunian Space with TESS: A Targeted Shift-Stacking Search for Planet Nine and Distant TNOs in the Galactic Plane", arXiv:2010.13791, 2020: https://arxiv.org/abs/2010.13791</li>
+<li>Batygin &amp; Brown, "Evidence for a Distant Giant Planet in the Solar System", arXiv:1601.05438, 2016: https://arxiv.org/abs/1601.05438</li>
+<li>Adam Kovac, "Astronomer discovers new dwarf planet with Anthropic's Claude", <em>Scientific American</em>, 8 Dec 2026: https://www.scientificamerican.com/article/astronomer-discovers-new-dwarf-planet-with-anthropics-claude/</li>
+<li>NASA/JPL Small-Body Database, record for 2010 WD81 (provisional designation; read 14 Dec 2026): https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2010%20WD81</li>
+</ul>
+<h3>Further reading and free archives</h3>
+<ul>
+<li>MAST, the Mikulski Archive for Space Telescopes (TESS and Pan-STARRS1): https://mast.stsci.edu/</li>
+<li>TESScut, TESS image cutouts for any sky position: https://mast.stsci.edu/tesscut/</li>
+<li>Pan-STARRS1 image cutout server: https://ps1images.stsci.edu/</li>
+<li>NASA/IPAC Infrared Science Archive (home of the ZTF survey): https://irsa.ipac.caltech.edu/</li>
+<li>Minor Planet Center, where new solar-system objects are reported: https://www.minorplanetcenter.net/</li>
+</ul>
+<p><em>Images: graphics from my DWARF reel. Archive imagery: Pan-STARRS1 (STScI / MAST) and NASA TESS (via MAST TESScut). The planets, orbits and archive cards are illustrations. All numbers checked against the sources above on 13–14 December 2026.</em></p>
+</main></body></html>
