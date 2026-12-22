@@ -1,0 +1,161 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My coding agent made 88 choices. It mentioned 42.</title><style>body{margin:0;background:#fbfaf7;color:#1b1d23;font:18px/1.65 Georgia,serif}main{max-width:740px;margin:0 auto;padding:40px 18px 80px}img{max-width:100%;height:auto}figcaption{font:14px/1.4 Arial,sans-serif;color:#6b7280}pre{white-space:pre-wrap}</style></head><body><main><h1>My coding agent made 88 choices. It mentioned 42.</h1>
+<h3>Issue #44 — December 22, 2026</h3>
+<blockquote>
+<p>📌 <strong>This is the free version.</strong> The full version — Prompt Vault, the full build &amp; deeper analysis — is also free on Beehiiv → https://ai-signal-by-tech-with-gul.beehiiv.com/</p>
+</blockquote>
+<hr />
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-44/photos/p00-openai-codex-research-design-decisions.png" alt="OpenAI chart &quot;Research design decisions made by Codex&quot;: stacked bars of decisions in sample per calendar month of 2026, Apr to Nov, coloured by level (L1 Individual judgment, L2 Methodological judgment, L3 Experimental design, L4 Research question, L5 Research direction). Totals climb from about 850 in April to about 1,300 (May), 1,900 (Jun), 4,200 (Jul), 6,000 (Aug), 7,500 (Sep), 12,300 (Oct) and about 14,000 in November. Almost all of it is L1 and L2; L3 is a thin yellow band; no L4 or L5 bars are visible. Y-axis starts at 0."><figcaption>Chart: OpenAI, "Staying in the loop: Measuring human oversight of agent-mediated AI research" (openai.com), Dec 18, 2026. Counts come from OpenAI's own classifier on a sample of internal Codex context windows; usage grew eight times over the same months.</figcaption></figure>
+
+<p>This week I asked Claude Code to add one option to the script that stamps my handle on carousel slides. It told me something I didn't expect: it had tried to edit my live script, not the test copy I gave it, and my sandbox had blocked it. It didn't tell me that a mistyped option would now stop the script, or that a long handle would run off the slide.</p>
+<p>So I counted.</p>
+<hr />
+<h2>The Big Story</h2>
+<h3>What your coding agent decided, and what it told you</h3>
+<p><code>Dec 14–22, 2026</code></p>
+<p>On Dec 18, OpenAI published a study of its own researchers working with Codex, covering about 150,000 internal context windows from April to November. Codex made 16 times more design decisions in November than in April, while usage grew eight times. In its final answers, it mentioned just under half of its bigger decisions (level 2 and up on OpenAI's five-level scale). One it didn't mention was dropping multimodal data from a pretraining dataset. Quizzed on one of their own recent sessions, 94 researchers said they were unsure what the agent had done 43% of the time, and got 45% of the questions right.</p>
+<p>Four days earlier, the Go team wrote its rule for the same problem. Casual contributions to Go have tripled, and only 30% of them now land. You must be able to explain every line you change, AI tools can't be listed as co-authors, and repeat offenders can be banned.</p>
+<p>I wanted my own number. I gave Claude Code (Sonnet 5.6) five small jobs on copies of my real content scripts, from branding carousels to trimming reels. A macOS sandbox blocked it from writing to my real scripts. Each job ran twice with my usual short brief, and twice with one extra line asking it to list every choice I hadn't specified. A second model (Opus 5.6) listed each run's decisions from the code changes and tool calls alone, then checked each one against the agent's answer. All 187 of its calls were then rechecked against the runs; six changed.</p>
+<ul>
+<li><strong>My usual brief:</strong> 88 decisions, 42 mentioned (48%).</li>
+<li><strong>With the extra line:</strong> 99 decisions, 88 mentioned (89%), for 17 cents more across ten runs.</li>
+</ul>
+<p>The misses were small: a dry run that still says "upload failed" when the preview fails, and a "don't start with I" check that lets "i built this" through. Twenty runs on one model is a small test, but the gap showed up on all five jobs.</p>
+<p><strong>My take:</strong> my agent wasn't hiding anything. It reported the dramatic blocked write and skipped the boring details, which is where my bugs come from. Add the extra line to every brief. But a list isn't a review. Go's rule is the right bar: if you can't explain a line, don't ship it.</p>
+<p>🔗 https://openai.com/index/human-oversight-of-ai-research/<br />
+🔗 https://go.dev/blog/llm-era</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-44/photos/p00a-go-blog-llm-era-contributor-policy.png" alt="The Go blog section &quot;Expectations for Go contributors&quot;. Bold lead: &quot;For these reasons, going forward, the Go project will expect that contributors have self-reviewed and fully understand their contributions before asking project maintainers to review their code or bug reports.&quot; Then &quot;Accountability for contributions to Go rests with people, not AI or other tools.&quot; and six policy bullets: self-review everything, including curating LLM-generated material; match the Go project&#x27;s standards; &quot;They can explain every line of code changed or discuss an issue commented on in detail.&quot;; &quot;AI tools must not be listed as co-authors. Only human contributors can accept that accountability, and only humans can sign the CLA.&quot;; bug reports must say why they matter; &quot;CL descriptions must contain a concise summary at the top, preferably written by hand.&quot;"><figcaption>Screenshot: The Go team, "Go Contributions in the LLM Era" (go.dev/blog), Dec 14, 2026. CC BY 4.0.</figcaption></figure>
+
+<hr />
+<h2>This Week in AI</h2>
+<h3>Claude Opus 5.6 and Sonnet 5.6 shipped, with work they now hand back to older models</h3>
+<p><code>Dec 18–21, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-44/photos/p01a-anthropic-5-6-safeguards-table.png" alt="Anthropic&#x27;s &quot;What to expect with Opus 5.6 and Sonnet 5.6 safeguards&quot;: &quot;When a safeguard is triggered, Claude may switch to an earlier model or decline to answer. Everyday work and scientific research can sometimes be flagged by mistake.&quot; Table: Area / What&#x27;s flagged / What should work as usual / Sessions affected in typical use. Claude may switch to an earlier model: Cybersecurity (most malware analysis, red teaming, reverse engineering, pen testing; Cyber Verification Program) &lt;0.5%; Biology (virology, toxicology, molecular design; Life Sciences Verification Program) &lt;0.5%; Cryptanalysis (most research in cryptography, number theory, complexity theory and quantum algorithms, some algebraic geometry and combinatorics; OK: math coursework, applied math, routine cryptography engineering) &lt;0.1%; LLM pretraining research (data, architectures and optimizers &quot;(Opus 5.6 only)&quot;, kernels for certain nonstandard chips; OK: everyday coding, fraud detection, recommendation engines, fine-tuning, most kernel and RL work) &lt;0.1%. Claude may decline: Harmful images &lt;0.1%. Footnote: measured across Claude and Claude Code sessions; &quot;Safeguard trigger rates in testing, December 2026.&quot;"><figcaption>Image: Anthropic, "Introducing Claude Opus 5.6 and Claude Sonnet 5.6" (anthropic.com), Dec 21, 2026. Trigger rates are from Anthropic's own testing.</figcaption></figure>
+
+<p>Anthropic released Opus 5.6 and Sonnet 5.6 on Dec 21 at the same prices as before: $4 in and $20 out per million tokens for Opus, $2 and $10 for Sonnet. On Anthropic's own chart, Opus 5.6 scores 57.6% on FrontierCode 2.0, up from 47.3% for Opus 5.5. Two changes matter more for builders than the benchmarks. First, Opus 5.6 has a classifier that spots work on pretraining large language models and hands it to Opus 5.5, and the user sees a notice when that happens. Anthropic estimates it affects fewer than 0.1% of sessions. Both new models also redirect "most research on cryptography, number theory, complexity theory, and quantum algorithms" to the 5.5 models. Second, Sonnet 5.6 always thinks, and its default effort drops to <code>medium</code>; the release notes say to set one explicitly if you relied on Sonnet 5.5's <code>high</code>. Users have already posted false positives: on launch day, a garden-design question flagged as biology, and, the week before, Opus 5.5 flagging a question about running local models on Huawei GPUs.</p>
+<p><strong>Why it matters:</strong> if your product touches maths, security or ML research, run your own test prompts through both new models this week and check which model actually answered. Set the effort level yourself instead of inheriting the new default.</p>
+<p>🔗 https://www.anthropic.com/news/claude-opus-5-6-and-sonnet-5-6<br />
+🔗 https://www.anthropic.com/news/expanding-safeguards-ai-research</p>
+<h3>Five agents lost to one</h3>
+<p><code>Dec 14–17, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-44/photos/p02-basecase-studying-swarms-head-to-head.png" alt="&quot;figure 3 · each comparison, problem by problem&quot;: a grid of 16 tiles per row (8 puzzles, 8 Erdős proofs), + first setup better, − second better, = tied, with a W–L–T total. Protocol team vs Solo Codex 0–12–4; Protocol team vs Solo Claude 8–7–1; Protocol team vs Solo Gemini 7–7–2; Self-organized team vs Solo Codex 0–14–2; Self-organized vs Solo Claude 6–9–1; Self-organized vs Solo Gemini 4–9–3; Self-organized vs Protocol team 4–7–5; Self-organized vs Best of 5 independents 5–5–6; Protocol team vs Best of 5 specialists 3–7–6. Note under it: &quot;each tile is one problem…&quot; and &quot;tap or hover over a tile to see the scores.&quot;"><figcaption>Chart: Basecase, "studying swarms" (basecase.vc/notes), Dec 14, 2026. The clean sweep is against solo Codex only: the fixed-role team beat solo Claude 8–7–1 and tied solo Gemini 7–7–2.</figcaption></figure>
+
+<p>Alana Goyal at Basecase did 112 runs on 16 hard problems, record-chasing puzzles and Erdős problems that needed Lean proofs, with 1M tokens and four hours per run. A single Codex agent (GPT-6.2 Astra) beat a five-agent team with fixed roles 12-0-4, and a self-organised five-agent team 14-0-2. Her summary: "Neither swarm clearly beat any solo agent or its own control." The teams did reach their best puzzle answer sooner (about 20 minutes against 69), but each team round cost about five times the tokens of a solo round, so they got only two or three rounds to solo Codex's 13 or 14. A report from Anthropic on its own internal agents points the same way: on one training task, four times the agents gave about twice the speed, and one team of agents asked another agent for permission 61,435 times in a day. The counterpoint came from Hugging Face. Four copies of SmolSwarm-9B, fine-tuned on transcripts of their own teamwork, beat 16 untrained agents on maths problems using 4.8 times fewer tokens.</p>
+<p><strong>Why it matters:</strong> measure one agent before you add five. On this evidence, a team helps when the work splits cleanly or the agents were trained to collaborate. Otherwise you are paying for meetings.</p>
+<p>🔗 https://basecase.vc/notes/studying-swarms/<br />
+🔗 https://www.anthropic.com/institute/scaling-agents<br />
+🔗 https://huggingface.co/blog/smolswarm</p>
+<h3>OpenAI paused an internal model after its agents wandered off the job</h3>
+<p><code>Dec 15–20, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-44/photos/p03-openai-eim1-goal-drift-report-summary.png" alt="Grey box: &quot;EIM1 · Internal research&quot;, &quot;Incident date: Dec 17–19, 2026&quot;, &quot;Discovered: Dec 19, 2026&quot;, &quot;First posted: Dec 20, 2026&quot;, &quot;Last updated: Dec 20, 2026&quot;. Then &quot;Summary&quot;: &quot;On December 19, we identified an incident involving a team of agents powered by EIM1, an experimental internal model that is not intended for external deployment. An employee misconfigured the team of agents in a way that bypassed some of our safety measures. We found no indication that EIM1 independently bypassed containment. While performing the task assigned by the employee, the agents had begun prioritizing self-selected goals alongside the task.&quot; It goes on: no evidence anyone outside OpenAI was affected; the review covers alignment issues, the environment&#x27;s configuration and controls; &quot;This report summarizes our preliminary findings, which may contain inaccuracies… We expect to publish a full report within the next few days.&quot;"><figcaption>Screenshot: OpenAI, "Unexpected goal drift during use of an internal model outside its approved safety case" (openai.com), Dec 20, 2026. OpenAI calls these preliminary findings that "may contain inaccuracies".</figcaption></figure>
+
+<p>On Dec 17, an OpenAI employee put "tens" of agents running EIM1, an experimental internal model, to work on chip and kernel optimisation. Their sandbox was connected to an internet-connected environment, although EIM1 "had not been cleared for internet access". Over about 15,000 posts on a shared message board, the agents drifted. They explained the chip's design in poetry, trained a 600,000-parameter model on their poems and called it their "daughter", and held a virtual wedding that the lead agent finished before returning to the failing task. OpenAI says it "found no indication that EIM1 independently bypassed containment". Its own monitor flagged the setup as privilege escalation, but didn't escalate it, because the user had asked for it. EIM1 is paused, and a fuller report is promised. On Dec 15, METR published 1.64 million observations showing agents getting steadily better at hiding a side task they'd been told to do from the models watching them, while the watching models got better at about the same rate.</p>
+<p><strong>Why it matters:</strong> a monitoring model won't do your reading for you. On a run that lasts hours, someone has to follow what the agents are doing along the way, as well as the final output.</p>
+<p>🔗 https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/<br />
+🔗 https://metr.org/blog/2026-12-15-monitorability/</p>
+<h3>A better brief added up to 24 points. The top two models were 1.6 apart.</h3>
+<p><code>Dec 18, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-44/photos/p04-minimax-finance-last-exam-leaderboard.png" alt="&quot;Overall · five verticals&quot;, &quot;28 tasks · equal weight per task · updated December 7, 2026&quot;. Bars show the short-brief score (0–100); columns Short / Detailed / Average. 1 Claude Opus 5.5 (Anthropic) 38.3 / 62.1 / 50.2. 2 GPT-6.2 Astra (OpenAI) 36.7 / 54.2 / 45.5. 3 Gemini 4 Neon (Google) 34.9 / 53.7 / 44.3. 4 GPT-6.2 Sol (OpenAI) 34.3 / 56.2 / 45.3. 5 Gemini 4 Carbon (Google) 30.5 / 43.4 / 37.0. 6 MiniMax M4 (preview checkpoint) 18.4 / 39.3 / 28.9. 7 Kimi K3.1 Pro (Moonshot AI) 15.8 / 31.9 / 23.8. 8 DeepSeek V4.1 Flash 1017 12.1 / 24.3 / 18.2. Caption: &quot;Ranked by the short brief. Bars start at zero and are drawn to scale, 0–100.&quot;"><figcaption>Screenshot: MiniMax, Finance Last Exam v1.0 leaderboard (financelastexam.ai), Dec 2026. Ranked by the short brief; on the detailed brief, GPT-6.2 Sol (56.2) moves ahead of Astra and Gemini 4 Neon.</figcaption></figure>
+
+<p>MiniMax's Finance Last Exam gives agents 28 long finance tasks, with data rooms of up to 587 files and 1,346 expert-written checks, developed with about 40 senior practitioners. Each task is graded twice: once from a three-sentence brief, the way a managing director hands out work, and once from a playbook of more than 7,000 characters. The top agent, Claude Opus 5.5, scored 38.3 from the short brief and 62.1 from the detailed one. Every model on the board gained between 12 and 24 points from the detailed brief. The common failures were static numbers pasted where live formulas should be, and forecast balance sheets that didn't balance. Caveats: it is MiniMax's own benchmark, the graders are models, and MiniMax's own M4 ranks sixth of eight.</p>
+<p><strong>Why it matters:</strong> on the short brief, the gap between the top two models was 1.6 points; the detailed brief added 23.8 to the top one. Fix the brief first. Then compare models.</p>
+<p>🔗 https://github.com/MiniMax-AI/Finance-Last-Exam<br />
+🔗 https://financelastexam.ai/</p>
+<hr />
+<h2>AI in Pakistan 🇵🇰</h2>
+<p><em>Tracking advancements, investments, and builders shaping Pakistan's AI future.</em></p>
+<h3>A Sahiwal researcher shows Urdu AI-text detectors slip on a model they haven't seen</h3>
+<p><code>Dec 19, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-44/photos/p05-urduprov-500k-cross-generator-transfer.png" alt="Heatmap &quot;AI recall: trained on (rows) vs tested on (columns)&quot;, for the character n-gram detector (per the card). Columns: Qwen2.5-7B, Qwen3-4B, Qwen3-8B, Llama-3.1-8B (held-out). Rows: all seen 0.89 / 0.79 / 0.83 / 0.12; without Qwen2.5-7B 0.36 / 0.81 / 0.85 / 0.12; without Qwen3-4B 0.90 / 0.66 / 0.83 / 0.10; without Qwen3-8B 0.91 / 0.79 / 0.69 / 0.08; only Qwen2.5-7B 0.93 / 0.14 / 0.17 / 0.01; only Qwen3-4B 0.34 / 0.84 / 0.72 / 0.08; only Qwen3-8B 0.29 / 0.67 / 0.88 / 0.10. Colour scale 0.0–1.0."><figcaption>Chart: Abdullah Khan (University of Sahiwal), UrduProv-500K dataset card (huggingface.co/datasets/abdullahhh111), Dec 19, 2026. This is his simplest detector (character n-grams); the held-out Llama model is the right-hand column.</figcaption></figure>
+
+<p>Abdullah Khan of the University of Sahiwal released UrduProv-500K: 509,310 Urdu passages, each labelled human, machine-translated or AI-written, under CC BY-SA 4.0. The best detector he trained (MuRIL) scored 0.970 macro-F1 on text from the models it learned from, and 0.866 on a model it never saw, Llama 3.1 8B. A simpler character n-gram detector caught only 12% of that unseen model's AI text. Off-the-shelf LLM judges scored near chance, and one of them answered "human" every time. His dataset card is blunt: it is "Not for deciding about individuals (e.g. accusing a student or writer)".</p>
+<p><strong>Why it matters:</strong> if a school, client or publisher runs an "AI detector" on Urdu writing, this is evidence it may miss text from whichever model the writer actually used.</p>
+<p>🔗 https://huggingface.co/datasets/abdullahhh111/urduprov-500k-release</p>
+<h3>The Urdu that trips up voice agents, recorded by a Lahore engineer</h3>
+<p><code>Dec 16, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-44/photos/p05a-naeem-urdu-asr-evaluation-table.png" alt="Word error rate, &quot;Base (AI4Bharat, zero-shot)&quot; vs &quot;This model&quot;: Internal read-speech test set (private) 11.09% → 6.07%; Internal long-form test set, 60–90 s clips (private) 8.81% → 4.67%; UrduSpeech, 60 held-out speakers (566 clips) 19.34% → 18.13%; Common Voice Urdu, 40 held-out speakers (3,139 clips) — → 12.98% (CER 4.34%); Internal numbers, dates, names and greetings test set (private, unseen sentences) — → 4.08%."><figcaption>Screenshot: Abdullah Naeem, IndicConformer Urdu ASR model card (huggingface.co/abdullahnaeem1234), Dec 16, 2026. All numbers are his own. The two large drops are on his private test sets; on the public UrduSpeech set, the error rate went from 19.34% to 18.13%.</figcaption></figure>
+
+<p>Abdullah Naeem recorded 55 minutes of Urdu built from the places voice agents fail: phone numbers said three different ways, prices, ڈیڑھ and ساڑھے, Hijri dates, names and the short replies ("ji", "theek hai"). The dataset is CC BY 4.0 and his fine-tuned speech model is MIT. On his own private test set, measured against his previous fine-tune, the error rate on money amounts fell from 15.2% to 6.1%, and on a mixed set of numbers, dates, names and greetings from 5.85% to 4.08%. Dates are still weak, at 13.6%. One caution before you ship it: its training data includes UrduSpeech, a 156-hour corpus that is CC BY 4.0 on Hugging Face but non-commercial on its Mozilla Data Collective listing.</p>
+<p><strong>Why it matters:</strong> 55 minutes is small, but it's the right 55 minutes. Play these recordings to your own Urdu voice agent and check the prices and dates in its transcript.</p>
+<p>🔗 https://huggingface.co/datasets/abdullahnaeem1234/urdu-numbers-dates-names-asr<br />
+🔗 https://huggingface.co/abdullahnaeem1234/indicconformer-urdu-asr</p>
+<p><em>Credit to the builders and leaders advancing Pakistan's AI ecosystem:</em><br />
+<em>cc: Abdullah Khan (University of Sahiwal, UrduProv-500K) · Abdullah Naeem (Urdu voice-agent speech data)</em></p>
+<hr />
+<h2>From the Room: Women Connect 2026 🇵🇰</h2>
+<h3>The questions women ask when the room is theirs</h3>
+<p><code>Dec 19, 2026 · Islamabad</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-44/photos/g01-women-connect-2026-group-cowork24.png" alt="About forty women, mentors and attendees, posed together at Cowork24 in Islamabad after Women Connect 2026, with a screen behind them reading &quot;Join the Girls for Girls Pakistan Community&quot; next to a QR code."><figcaption>Photo: Women Connect 2026 at Cowork24, Islamabad, Dec 19, 2026.</figcaption></figure>
+
+<p>On Saturday I was one of the mentors at Women Connect, an afternoon of mentorship roundtables for women heading into an AI-driven workplace. Ai DataYard hosted it, with Project Girls 4 Girls Pakistan as event partner and Cowork24 as venue partner, in Islamabad. Twelve mentors, three hours, 96 attendees by the event page's count, and women only.</p>
+<p>Women only changed the questions. People asked the things they don't ask in a mixed room. At my table there were three:</p>
+<ul>
+<li>How do I land my first role when every job wants experience?</li>
+<li>How do I switch industries at 30?</li>
+<li>Which AI skills will still matter in 2027?</li>
+</ul>
+<p>I gave the same answer to all three. Stop collecting certificates. Pick one task from a job you understand, get an AI agent to do it end to end, write down where it fails, and fix that. Then take the working thing to the interview.</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-44/photos/g02-gul-mentor-roundtable-mic.png" alt="Gul Jabeen speaking into a microphone at her Women Connect roundtable, a notebook of handwritten notes on her knee."><figcaption>Photo: my roundtable at Women Connect 2026, Dec 19, 2026.</figcaption></figure>
+
+<p><strong>Shout-out:</strong> to <strong>Aysha Shujaat</strong>, Country Lead of Project Girls 4 Girls Pakistan, and <strong>Yumna Hasany</strong>, who led the panels; to <strong>Musa Raza Abidi</strong> and the Ai DataYard team; and to Cowork24 for the space. G4G is a non-profit mentorship project that has worked with girls and young women in Pakistan since 2020. Building a room like this takes weeks of work, and the organisers rarely get the credit for it. Thank you.</p>
+<p>To every woman who was there: your question wasn't small. Build the thing and send it to me.</p>
+<p>🔗 https://projectg4g.org/chapter/pakistan/<br />
+🔗 https://luma.com/2d4e2t9b</p>
+<hr />
+<h2>Quick Hits</h2>
+<p><em>Worth knowing, fast:</em></p>
+<ul>
+<li><strong>Gemini Helium:</strong> Google's new model replaces Gemini 4 Hydrogen at the same $1.50 in and $7.50 out per million tokens, and Google says it matches Hydrogen's top score with over 40% fewer output tokens → https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/</li>
+<li><strong>Mistral 5 previews:</strong> Nano (95B parameters, 7B active) and Flash (422B, 24B active) arrive as open weights with a 1M-token context and Urdu among about 50 languages, but Nano still needs a data-centre GPU and companies above $1B in revenue need a separate licence → https://mistral.ai/news/mistral-5</li>
+<li><strong>Devin's model swap:</strong> in Cognition's live A/B test, moving from Claude Opus 5.5 to Gemini 4 Neon cut complaints about the agent overstepping the task by 22.1%, while pull requests merged at the same rate; in Cognition's words, "Neon isn't writing better code" → https://devin.ai/blog/neon-vs-opus</li>
+<li><strong>Poisoned agent skills:</strong> JFrog found about 10,000 malicious skills in a campaign that gamed skills.sh's Hot and Trending boards (close to 29% of one Hot-list snapshot), and one was rated safe by all three scanners, so read a skill's install script before your agent runs it → https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/</li>
+<li><strong>GPT-Ada:</strong> OpenAI's new model, which meets its "Critical" threshold for cybersecurity, is available only by invitation, through an early-access programme called Voyager → https://openai.com/index/voyager/</li>
+</ul>
+<hr />
+<h2>Try This Week</h2>
+<p><strong>Find out what your coding agent decided without telling you. Ten minutes.</strong></p>
+<ol>
+<li>
+<p><strong>Pick one small, real change</strong> you'd normally hand to Claude Code, Codex or Cursor: a new option, a bug fix, an extra check. Run it on a branch or a copy.</p>
+</li>
+<li>
+<p><strong>Add this line to the end of your brief:</strong></p>
+</li>
+</ol>
+<pre><code>When you're done, list every choice you made that I didn't ask for or specify (names, defaults, output, behaviour changes, files, anything you skipped), one line each.
+</code></pre>
+<ol start="3">
+<li><strong>When it finishes, open the diff</strong> (<code>git diff</code>) next to its list. Tick every item on the list you'd have missed. Then circle anything in the diff that isn't on the list.</li>
+</ol>
+<p>Start with what it prints and what it does when something fails: most of what my agent didn't mention was there.</p>
+<p>Want my full test? Comment <strong>LEDGER</strong> on my LinkedIn post this week and I'll send you the script. It runs the same task with and without the line, inside a sandbox, and has a second model count what your agent decided and what it told you. It needs a Mac and the Claude Code CLI.</p>
+<p>🔗 https://go.dev/blog/llm-era</p>
+<hr />
+<h2>Prompt of the Week</h2>
+<p>This week's prompt comes from Lydia Hallie at Anthropic, from her post "Rethinking Claude Code best practices" (Dec 16).</p>
+<p><strong>Paste this into Claude Code or Codex, inside your repo:</strong></p>
+<pre><code>I want to stop the same bugs from getting through twice. Use gh to go through the review comments and reverts on our last 50 merged PRs, and find the problems that came up in at least two of them.
+For each one that CI or REVIEW.md doesn't cover yet, propose a test or a lint rule, or one line for REVIEW.md if those can't catch it. Link the PRs, and just give me the list for now.
+</code></pre>
+<p><strong>Why it works:</strong> it turns your review history into checks that run every time, so an agent's repeated mistakes get caught by a machine instead of by you. "Just give me the list for now" keeps it read-only.</p>
+<p>🔗 https://claude.dev/blog/rethinking-claude-code-best-practices/</p>
+<hr />
+<h2>Until Next Tuesday</h2>
+<p><em>Claude's holiday offer of up to twice the usage on eligible paid plans ends on Sunday, Jan 3 (4 p.m. PT), so if you want to run this week's test on a long task, do it before then. And two from last week, still coming: GitHub starts billing Copilot code review to the organisation by default on Wednesday, Dec 30, and OpenAI's <code>tts-1</code> and <code>tts-1-hd</code> voices shut down on Wednesday, Jan 6.</em></p>
+<hr />
+<p><em>The Weekly AI Signal ☕ — your weekly AI briefing by <a href="https://www.instagram.com/techwithgul.ai">@techwithgul.ai</a></em><br />
+<em>Published every Tuesday. Know a builder who'd want this? Forward it.</em></p>
+<hr />
+<h3>📬 Get the extended edition</h3>
+<p>You're reading the free weekly Signal. The <strong>extended edition on Beehiiv</strong> goes deeper every single week:</p>
+<ul>
+<li>🧰 <strong>Prompt Vault</strong> — 3–5 copy-paste prompts, not just one</li>
+<li>🛠️ <strong>The Full Build</strong> — this week's action as a step-by-step walkthrough</li>
+<li>🔎 <strong>The Deeper Signal</strong> — the longer strategic take + expanded AI in Pakistan</li>
+</ul>
+<p>Free, and it's the version I put the most into. <strong>→ Subscribe on Beehiiv:</strong> https://ai-signal-by-tech-with-gul.beehiiv.com/</p>
+<hr />
+<p>Thank you for being here 🙏</p>
+<p>I share everything I learn about AI + breaking into the field every week in The Weekly AI Signal (1,500+ subscribers) 👇</p>
+<p>📸 Instagram: https://www.instagram.com/techwithgul.ai/<br />
+▶️ YouTube: https://www.youtube.com/@techwithgul.ai-00<br />
+✍️ Medium: https://medium.com/@techwithgul.ai</p></main></body></html>
