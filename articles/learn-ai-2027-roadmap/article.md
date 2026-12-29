@@ -44,7 +44,7 @@ https://www.instagram.com/techwithgul.ai/
 When everything is labelled AI, the usual advice is "just start." So people start with whatever shows up in their feed. A video on agents. A thread on prompts. Someone's list of 50 tools. A week later they've touched ten things and understood none of them.
 
 ![Still from my reel: "Confused about AI? Here's your roadmap." over Gul speaking to camera](https://guljabeen.github.io/TWG-AgentKit/articles/learn-ai-2027-roadmap/images/02-confused-about-ai.jpg)
-*If the list of AI words feels endless, you don't need more words. You need an order.*
+*The question in most of my DMs.*
 
 What helps is boring and simple: one trustworthy source, in a sensible order, and one course at a time.
 
@@ -53,7 +53,7 @@ So my first step is this: **go to Claude Academy by Anthropic.**
 ![Still from my reel: the Claude Academy courses page at academy.claude.com/courses in a browser window, with the "Start your journey" section](https://guljabeen.github.io/TWG-AgentKit/articles/learn-ai-2027-roadmap/images/03-claude-academy.jpg)
 *academy.claude.com, Anthropic's free course catalogue. This is where the roadmap starts.*
 
-Why there? The courses are free to take, they come from the company that builds the model, and they run all the way from "what is this?" to building your own tools. The catalogue has more than 30 courses. You don't need all of them. You need six.
+Why there? The courses are free to take, they come from the company that builds the model, and they run all the way from "what is this?" to building your own tools. The catalogue has more than 30 courses. I picked six.
 
 ---
 
@@ -90,7 +90,7 @@ https://academy.claude.com/courses/ai-fluency-framework-foundations
 
 **What you need:** "Basic familiarity with a code editor and the command line. You'll also need a Claude account (Pro, Max, Ultra, Team, or Enterprise) or an API key."
 
-**Why third:** Claude Code is where the rest of the roadmap happens. This course also gives you a first look at everything that comes next: the CLAUDE.md file, subagents, skills, MCP and hooks. Courses 4 to 6 go deeper into each one.
+**Why third:** Claude Code is where the rest of the roadmap happens. This course also gives you a first look at everything that comes next: the CLAUDE.md file, subagents, skills, MCP and hooks (actions that run automatically at set moments). Courses 4 to 6 go deeper into MCP, subagents and skills.
 
 https://academy.claude.com/courses/claude-code-101
 
@@ -133,7 +133,7 @@ One by one. Nobody is racing you.
 
 This is the part people skip. They open all six tabs on day one, do half of three courses, and quit. Do one course, finish it, try one thing from it, then open the next.
 
-A pace that works for most people with a job:
+A pace that fits around a full-time job:
 
 - **Week 1:** Claude 101.
 - **Week 2:** AI Fluency: Framework and foundations (the longest one, at 4 hours).
@@ -142,7 +142,7 @@ A pace that works for most people with a job:
 - **Week 5:** Introduction to subagents and Introduction to agent skills (together, 1.5 hours).
 - **Week 6:** your first real automation (below).
 
-Slower is fine. Faster is fine. Stopping is the only thing that doesn't work.
+If a week slips, it slips. Pick the same course up the next week instead of starting a new one.
 
 ---
 
@@ -156,7 +156,7 @@ After the courses, explore how to build your own agents, create skills and work 
 Here they are in plain language, each with the official definition:
 
 - **MCP (Model Context Protocol): how AI connects to your stuff.** The official site calls it "an open-source standard for connecting AI applications to external systems": your files, databases, calendars, tools. Its own analogy: "Think of MCP like a USB-C port for AI applications." You build or install a connection once, and any app that speaks MCP can use it.
-- **Subagents: helpers you hand side tasks to.** From the Claude Code docs: "Subagents are specialized AI assistants that handle specific types of tasks." Each one does its work in its own context and hands back only the summary, so your main conversation doesn't drown in search results and logs.
+- **Agents (in Claude Code, subagents): helpers you hand side tasks to.** From the Claude Code docs: "Subagents are specialized AI assistants that handle specific types of tasks." Each one does its work in its own context and hands back only the summary, so your main conversation doesn't drown in search results and logs.
 - **Skills: instructions you write once and reuse.** "Skills extend what Claude can do. Create a SKILL.md file with instructions, and Claude adds it to its toolkit." The docs say to create one "when you keep pasting the same instructions, checklist, or multi-step procedure into chat."
 - **Plugins: a bundle of the above, installed in one go.** "A Claude Code plugin is a directory of skills, agents, hooks, MCP servers, or other components that Claude Code installs and loads as one unit." Most come from a marketplace.
 
@@ -175,7 +175,7 @@ Below is a small, complete example of the last tile: meeting notes into a summar
 
 ### Step 1: install Claude Code
 
-On macOS, Linux or WSL:
+On macOS, Linux or WSL (Windows Subsystem for Linux):
 
 ```bash
 curl -fsSL https://claude.ai/install.sh | bash
@@ -211,7 +211,7 @@ Turn the notes into:
 Never invent an owner or a date. If it isn't in the notes, list it under Missing.
 ```
 
-Now paste your notes and type `/meeting-notes`, or just ask for a summary and Claude will pick the skill up on its own when it fits. That's the whole idea of a skill: you explain how you want it done once.
+Now paste your notes and type `/meeting-notes`, or just ask for a summary and Claude will pick the skill up on its own when it fits.
 
 ### Step 3: give it a helper (a subagent)
 
@@ -253,7 +253,7 @@ Once you've used one, open the plugin docs and see how it's put together. Your m
 
 ### Step 6: use it for a week, then improve it
 
-Use your automation on real notes every day for a week. Each time it gets something wrong, change one line in the skill. By Friday it will do the job your way, and you'll understand skills better than any course could teach you.
+Use your automation on real notes every day for a week. Each time it gets something wrong, change one line in the skill. By the end of the week it should write your notes the way you would, and you'll know which line in SKILL.md does what.
 
 ![Still from my reel: word cards on a navy grid reading "Make AI your playground"](https://guljabeen.github.io/TWG-AgentKit/articles/learn-ai-2027-roadmap/images/08-ai-playground.jpg)
 *Make AI your playground: break things and try again.*
@@ -275,7 +275,7 @@ Use your automation on real notes every day for a week. Each time it gets someth
 
 ## The skill nobody talks about: learnability
 
-AI itni rapidly evolve ho rahi hai: AI is moving so fast that honestly, all of us are learning something new every day. Something new comes out every week. Me too.
+AI itni rapidly evolve ho rahi hai: AI is moving so fast that honestly, all of us, me included, are learning something new every day. Something new comes out every week.
 
 ![Still from my reel: Gul speaking to camera under the title "Learnability"](https://guljabeen.github.io/TWG-AgentKit/articles/learn-ai-2027-roadmap/images/09-learnability.jpg)
 *Learnability: the skill of learning new things.*
@@ -285,7 +285,7 @@ As someone who leads AI engineering teams, let me tell you one thing that people
 When I think about the people I want on a team, knowing how to use AI is the starting point. What matters more is whether they keep learning, every single day. Tools change. Courses go out of date. The person who learns something new each day stays useful through all of it, and that's where growth comes from. It's also what makes people want to hire you.
 
 ![Still from my reel: Gul speaking to camera under the quote card "You don't need to know everything. You need to keep learning."](https://guljabeen.github.io/TWG-AgentKit/articles/learn-ai-2027-roadmap/images/10-keep-learning.jpg)
-*You don't have to know everything today.*
+*From the end of the reel.*
 
 You don't have to know everything today. You just have to be curious enough to learn something new every day.
 
@@ -296,7 +296,7 @@ You don't have to know everything today. You just have to be curious enough to l
 - **Starting with the most advanced topic.** Agents and MCP make more sense after Claude 101 and AI Fluency. The basics are what make the hard parts click.
 - **Course hopping.** Six half-finished courses teach you less than one finished course.
 - **Collecting badges instead of building.** Some of these courses end with a completion badge. A badge shows you watched. One automation you use every day shows you can actually build.
-- **Chasing every new tool.** If you follow every influencer and every launch, you'll stay confused. Finish the roadmap first, then look at new tools with a framework to judge them.
+- **Chasing every new tool.** If you follow every influencer and every launch, you'll stay confused. Finish the roadmap first, then judge each new tool with the 4Ds from AI Fluency.
 - **Paying before you've used the free material.** Do the free official courses first. Then you'll know what you actually need to pay for.
 - **Pasting private data into experiments.** While you're learning, use dummy or anonymised notes, and don't connect accounts that hold other people's information.
 
@@ -310,13 +310,13 @@ You don't have to know everything today. You just have to be curious enough to l
 
 **How long will it take?** The six courses list about 11 hours of lessons. At one course a week, you're done in five or six weeks, with your first automation running.
 
-**I'm already a developer. Can I skip ahead?** Skim Claude 101 and do AI Fluency properly; it's the one developers skip and later wish they hadn't. Then go straight through courses 3 to 6 and build as you go.
+**I'm already a developer. Can I skip ahead?** Skim Claude 101 and do AI Fluency properly; it's the one developers are most tempted to skip, and it's where the prompting techniques are. Then go straight through courses 3 to 6 and build as you go.
 
 ---
 
 ## Happy learning
 
-AI is everywhere, and it's moving fast. You don't need to understand all of it today. Open Claude 101, finish it, and come back for the next one.
+Open Claude 101 today. It's nine lessons and about an hour and a half. Finish it, then come back for the next one.
 
 If you start, tell me in the comments which course you're on, and what you're going to automate first. I read them.
 
@@ -352,4 +352,4 @@ Follow me on Instagram, @techwithgul.ai, for the reel and more like it.
 
 **Further reading**
 - My article on the Forward Deployed Engineer role and seven more courses: https://medium.com/@techwithgul.ai/the-ai-job-nobody-told-you-about-forward-deployed-engineer-and-the-7-free-courses-id-start-with-4ab043e51be2
-- Anthropic, "Building effective agents": https://www.anthropic.com/engineering/building-effective-agents
+- Anthropic, "Building effective agents": https://www.anthropic.com/research/building-effective-agents
