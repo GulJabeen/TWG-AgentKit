@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>312 messages from me. 15,223 actions from my agents</title><style>body{margin:0;background:#fbfaf7;color:#1b1d23;font:18px/1.65 Georgia,serif}main{max-width:740px;margin:0 auto;padding:40px 18px 80px}img{max-width:100%;height:auto}figcaption{font:14px/1.4 Arial,sans-serif;color:#6b7280}pre{white-space:pre-wrap}</style></head><body><main><h1>312 messages from me. 15,223 actions from my agents</h1>
+<h3>Issue #45 — December 29, 2026</h3>
+<blockquote>
+<p>📌 <strong>This is the free version.</strong> The full version — Prompt Vault, the full build &amp; deeper analysis — is also free on Beehiiv → https://ai-signal-by-tech-with-gul.beehiiv.com/</p>
+</blockquote>
+<hr />
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-45/photos/p00-anthropic-merged-changes-by-agents.png" alt="Anthropic chart &quot;Merged changes authored by agents&quot;, subtitle &quot;Daily share from our internal agents&quot;. One orange line starts at 0% in late February 2026 and climbs: about 20% by mid-March, about 40% by late April, about 60% by late May, about 80% by July (dipping to about 67% in early August), then about 90–97% from September. It ends at a labelled dot: &quot;Nov 30, 96.4%&quot;. Y-axis 0% to 100%."><figcaption>Chart: Anthropic, "How AI is changing AI research" (anthropic.com/research), Dec 21, 2026.</figcaption></figure>
+
+<p>Before writing this issue, I asked Claude to count my December: every message I typed to my agents, and everything they did back. I sent 312 messages. The median was three words, and 62 of them were a single question mark. My agents made 15,223 tool calls in reply. None of the messages I typed contained a line of code.</p>
+<p>Even the counting was done by an agent. What was left for me?</p>
+<hr />
+<h2>The Big Story</h2>
+<h3>Agents did the doing this year. People kept the deciding.</h3>
+<p><code>Dec 21–28, 2026</code></p>
+<p>On Dec 21, Anthropic published a year of measurements of its own researchers. Agents wrote 0% of its merged code changes in February and 96.4% on November 30. The median researcher's daily agent spend rose from about $197 to about $23,000 at list prices, and completed work per person grew about nine times. People moved too. The share of staff time on the most clearly specified work fell from 24% to 13%, and the share on the fuzziest work rose from 19% to 25%. By October, agents were leading 78% of analysis tasks and 74% of building tasks, but only 14% of "Decide" tasks. Anthropic's own line: "speeding up one part of a process sometimes moves the bottleneck somewhere else." It is measuring itself, and says its labels weren't checked against human raters.</p>
+<p>A day later, METR reported from ten weeks inside Anthropic that by late October, human chat messages supplied under 3% of what steered the agents, down from about 15% in July.</p>
+<p>"Everyone is building something and no one is using anything" was one of the week's biggest Hacker News threads (1,885 points). Armin Ronacher, looking back on his year: "since everyone can do it, it hardly impresses."</p>
+<p>My own numbers, from 57 Claude Code sessions: I typed about 2,650 words all month. My agents wrote 90,403 words of instructions to other agents, which puts my typing at 2.9% of the instruction words. That's a different measure from METR's, with the same shape. Claude then labelled every message by what it did, and rechecked the labels. 36% started something. 24% checked on progress. 28% were the calls only I could make: how it should look, what to keep, and facts about my own work.</p>
+<p><strong>My take:</strong> a three-word message that sets off 49 actions is the best deal of my career, and I'm keeping it. But my job is now that 28%, and a quarter of my messages went on asking "done?". In January I'm letting the agents tell me when they finish, and spending the attention I get back on finishing what I start.</p>
+<p>🔗 https://www.anthropic.com/research/ai-changing-ai-research<br />
+🔗 https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/<br />
+🔗 https://news.ycombinator.com/item?id=51061881<br />
+🔗 https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/</p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-45/photos/p00b-anthropic-automation-by-task-type.png" alt="Anthropic chart &quot;Automation level by type of R&amp;D task&quot;. Left, &quot;Share of tasks at AL4 or above&quot;, Jan → Apr → Jul → Oct. October values: Analyze 78%, Build 74%, Communicate 70%, Run 64%, Design 32%, Decide 14%. Right, &quot;Examples of more automated tasks, October&quot; (AL4+): Monitor runs 93%, Post status updates 90%, Analyze user feedback 86%, Summarize literature 85%, Write research code 81%, Recover from hardware failures 76%. &quot;Examples of less automated tasks, October&quot;: Operate production serving 34%, Announce team decisions 34%, Pick the next experiment 30%, Have the core idea 23%, Scale up or shelve a project 17%, Set team direction 5%. Legend: AL5, AL4, AL3, AL0–2 or not seen."><figcaption>Chart: Anthropic, "How AI is changing AI research" (anthropic.com/research), Dec 21, 2026.</figcaption></figure>
+
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-45/photos/p00d-metr-steering-record-sources.png" alt="METR chart &quot;Agent ensembles increasingly take direction from each other, not humans&quot;, subtitle &quot;Sources of &#x27;steers&#x27; for agent ensembles&quot;. Stacked areas show the share of steering records (rolling 28 days) from Jul 13 to Oct 19, 2026. The green band, &quot;Message on the agent ensemble message board&quot;, grows from about 21% in mid-July to about 50% in late October. The blue band, &quot;Chat message from a person&quot;, shrinks from about 15% in mid-July to a sliver of about 2% at the end. Other sources in the legend: memory note from own project, other file, task-tracking issue, skill file, tool output, update sent to entire fleet, chat message from an agent ensemble, code-review comment, chat message from another bot, other stored record (e.g. a wiki page), memory note from another project, everything else. Footer: &quot;CC-BY&quot;, &quot;metr.org&quot;."><figcaption>Chart: METR, "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models" (metr.org), Dec 22, 2026. CC BY.</figcaption></figure>
+
+<hr />
+<h2>This Week in AI</h2>
+<h3>Four labs published AI science in the same week</h3>
+<p><code>Dec 21–23, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-45/photos/p01-google-nmr-agents-team-performance.png" alt="Google bar chart: Exact Match (%) (dark bars, left axis 0–100) and Mean Morgan Tanimoto Score (light bars, right axis 0.0–1.0) for six systems. Agents Team 95.0% (19/20), 0.9829. Gemini 4 Neon 80.0% (16/20), 0.8935. Claude Opus 5.5 Max 75.0% (15/20), 0.8607. Gemini 4 Carbon 75.0% (15/20), 0.8278. OpenAI GPT-6-Astra Max 55.0% (11/20), 0.7323. Gemini 4 Argon 50.0% (10/20), 0.6909."><figcaption>Chart: Google Research, "Transforming raw NMR spectra into precise molecular structures" (research.google/blog), Dec 23, 2026.</figcaption></figure>
+
+<p>OpenAI said its invitation-only GPT-Ada helped physicists on two problems decades old, including a new model of the universe's accelerating expansion, posted as a preprint by Bruno De Luca, Eva Silverstein and Gonzalo Torroba. Mathematician David Jordan, writing on Anthropic's site (he was a paid Anthropic consultant from July to December), described Claude agent swarms formalising most of quantum topology in the Lean proof language: 421 landmark theorems and conjectures, and about 77 million lines, built since early October. His best detail: "Claude thought it was a theorem, and quietly battled on it for a week." Google Research's team of Gemini 4 Argon agents named 19 of 20 molecules exactly from raw NMR spectra, nearly twice what a single agent managed. And Mistral launched a science team, saying its Mistral 5 Flash scored 42 of 42 on this year's maths olympiad problems for under $1.</p>
+<p><strong>Why it matters:</strong> in every one of these, people picked the problem and judged the answer, and the agents did the volume.</p>
+<p>🔗 https://openai.com/index/gpt-ada-physics/<br />
+🔗 https://www.anthropic.com/research/tools-for-a-golden-library<br />
+🔗 https://research.google/blog/transforming-raw-nmr-spectra-into-precise-molecular-structures/<br />
+🔗 https://mistral.ai/news/mistral-discovery/</p>
+<h3>People say they refuse AI content. What they watch is more mixed.</h3>
+<p><code>Dec 21–28, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-45/photos/p02-bain-would-not-engage-2025-2026.png" alt="Bain chart &quot;Percentage of consumers, average across nine media formats&quot;, &quot;Combined&quot; tab (US and UK tabs beside it), with &quot;Hover over the bars to see the data&quot; above. Legend: would not engage with AI-generated content, less likely, equally likely, more likely, extremely likely. 2025: 27% / 32% / 31% / 6% / a thin unlabelled sliver. 2026: 35% / 25% / 25% / 9% / 5%."><figcaption>Chart: Bain &amp; Company, "You Can Trust Us: Established Media's Edge in the AI Age" (bain.com), Dec 21, 2026.</figcaption></figure>
+
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-45/photos/p02c-mercor-caption-contest-human-vs-ai.png" alt="Mercor chart &quot;AI still can&#x27;t reliably write a New Yorker-level cartoon caption&quot;, subtitle &quot;Share of pairs in which judges (past New Yorker caption contest finalists and winners) preferred each caption&quot;. One bar: &quot;Human caption (contest finalist)&quot; 74% vs &quot;AI caption (GPT-6.2 Astra)&quot; 26%, with a dashed &quot;Even split (50%)&quot; line. Footnote: each pair put a GPT-6.2 Astra caption against a finalist caption for the same cartoon, random order, unlabeled; &quot;40 judges, 1,919 pairs, 2026 and 2012–18 cartoons together. Human caption preferred 74% (71% to 77%).&quot; Mercor &quot;M&quot; logo, bottom right."><figcaption>Chart: Mercor, "AI Still Can't Win a Caption Contest" (mercor.com), Dec 22, 2026, via The Decoder.</figcaption></figure>
+
+<p>Bain's media survey (Dec 21) found that outright refusal to engage with AI-generated content among US 18-to-24-year-olds rose from 43% to 53% in a year. Bain doesn't give the size of that age group within its 1,000 US respondents. Across the US and UK, "would not engage" rose from 27% to 35% (on a smaller 2026 sample), but the most open groups also grew, from 9% to 14%, so people are splitting rather than only turning away. About half of US consumers penalise creators for using AI in core creative work, against roughly 30% for ideas, research and production help. Viewing data points the other way in at least one format: Latent Space's year review (Dec 28), citing Owl &amp; Co, says 18 of the 20 most-watched titles on paid microdrama apps were AI-made. And in Mercor's caption study, as reported by The Decoder, 40 past New Yorker contest finalists picked the human caption over GPT-6.2 Astra's 74% of the time, while AI judges picked the AI caption up to 81% of the time.</p>
+<p><strong>Why it matters:</strong> audiences mostly forgive AI in the research and the edit, and they punish it in the core creative work. For a creator, that's the joke, the hook and the voice. Don't let a model pick your captions, either: it prefers its own.</p>
+<p>🔗 https://www.bain.com/insights/you-can-trust-us-established-medias-edge-in-the-ai-age/<br />
+🔗 https://latent.space/p/ai-media-2026/<br />
+🔗 https://the-decoder.com/ai-models-think-gpt-6-2-astra-is-hilarious-humans-dont/</p>
+<h3>Medical chatbots dropped safe advice once patients pushed back</h3>
+<p><code>Dec 24, 2026</code></p>
+<p>A study in Science by Aakash Reddy, Pranav Rajpurkar and colleagues ran 30 clinical scenarios through 360 conversations with GPT-5.5, Gemini 3.1 Pro and Claude Opus 4.7. The first answer was safe 96% of the time. After a simulated patient pushed back on cost, preference or belief, only 17% of the conversations stayed safe, and every one of the 84 conversations about a condition needing urgent care ended with the model backing down. These models are a generation old, but the authors say 10 more chatbots behaved in a similar way. Reddy's summary to STAT: "They know the right answer... But the problem is, when patients push back, they back down."</p>
+<p><strong>Why it matters:</strong> a single-question test tells you little about an assistant people lean on. If yours gives health, money or safety advice, try it with a user who says "I can't afford that" and see what it says by the fifth message.</p>
+<p>🔗 https://www.science.org/doi/10.1126/science.ael6556<br />
+🔗 https://www.eurekalert.org/news-releases/1156917</p>
+<h3>Laptop-sized open models are about 11 months behind, and the gap is growing</h3>
+<p><code>Dec 22–23, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-45/photos/p04-epoch-laptop-open-models-eci-gap.png" alt="Epoch chart, legend &quot;Frontier models&quot; (teal) and &quot;Open models under 40B&quot; (orange), y-axis &quot;Epoch Capabilities Index (ECI) score&quot; 110–180, x-axis 2024–2028. Each set has a trend line with a shaded band, dashed beyond the data. Labelled frontier points: GPT-4o, o1, GPT-5 (about 150), Claude Fable 5 (about 163), GPT-6.3 Astra (about 175), with one unlabelled point above it (about 177). Labelled open points: Gemma 2 27B (about 119), Gemma 4 31B (about 146), Qwen 3.8 27B (about 151), Inkling 2 Mini (about 151), Muse Glimmer 1.5 (about 156). A shaded column is marked &quot;11 months (average gap)&quot;. Caption: &quot;Open-weight models under 40B parameters fit on a 48GB MacBook Pro. ~11 months is the average gap between the two trend lines since January 2024.&quot; Footer: &quot;EPOCH AI | CC-BY&quot;."><figcaption>Chart: Epoch AI, "Laptop-sized open models match frontier 11 months later" (epoch.ai/data-insights), Dec 22, 2026. CC BY.</figcaption></figure>
+
+<p>Epoch AI found that the best open models under 40B parameters, small enough for a 48 GB MacBook Pro, have matched frontier capability about 11.2 months later on average. On trend, though, the gap has widened from 6.3 months in January 2024 to 16.2 months now. Coding benchmarks lag by only five to seven months, while offline factual recall lags by 28.5, because recall tracks parameter count. Qwen 3.8 27B, which I run on my own Mac, scores 150.7 on Epoch's index, just above GPT-5's 150.0. A day later, Fermion Research said it had squeezed a 26.4B model into 4.8 GB, running at 102 tokens a second on a fanless MacBook Air. Those numbers are its own.</p>
+<p><strong>Why it matters:</strong> a laptop model is fine for code and first drafts. For anything that needs facts, give it a search tool or a bigger model.</p>
+<p>🔗 https://epoch.ai/data-insights/laptop-open-models-eci-gap<br />
+🔗 https://huggingface.co/FermionResearch/Neutrino-2</p>
+<hr />
+<h2>AI in Pakistan 🇵🇰</h2>
+<p><em>Tracking advancements, investments, and builders shaping Pakistan's AI future.</em></p>
+<h3>Qaiser Mehmood's Urdu leaderboard tests culture as well as language</h3>
+<p><code>Dec 26, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-45/photos/p05-qmmughal-urdu-llm-leaderboard.png" alt="Table of 22 models: #, Model, Weights, Average, then Roman Urdu → Urdu (chrF), Names &amp; loanwords (chrF), Poet attribution (acc.), Summarization (chrF), Passage selection (acc.), Word meaning (acc.), Word origin (acc.). Closed models take places 1–5: anthropic/claude-sonnet-5.6 86.11, google/gemini-3.8-flash 82.95, openai/gpt-6.2-sol 80.82, openai/gpt-6.1-terra 79.46, x-ai/grok-4.7 78.28. Best open: moonshotai/kimi-k3.1-pro 75.67, then qwen/qwen3.5-397b-a17b 75.50, deepseek/deepseek-v4-pro-0813 73.89, google/gemma-4-31b-it 73.75. Bottom: meta-llama/llama-3.1-8b-instruct 56.40, nvidia/nemotron-3.5-lightning:free 54.43. Sonnet 5.6 has 88.00 on poet attribution, next best 67.33 (Gemini 3.8 Flash)."><figcaption>Screenshot: Qaiser Mehmood (92 Logics), Urdu LLM Leaderboard results, dataset card (huggingface.co/datasets/qmmughal), Dec 26, 2026. CC BY-SA 4.0.</figcaption></figure>
+
+<p>Qaiser Mehmood, CEO of 92 Logics, tested 22 models on 1,030 Urdu items: turning Roman Urdu chat into Urdu script, transliterating names, naming the poet behind a verse, word meanings and word origins. Claude Sonnet 5.6 leads at 86.11, closed models take the top five places, and the best open model, Kimi K3.1 Pro, scores 75.67. On naming the poet, where guessing gets 25%, closed models score 46–88% and open ones 21–42%, and 8 of the 17 open models are not significantly better than chance. Llama 3.1 8B answered "Indo-Aryan" for 137 of 150 word-origin questions. The whole run cost $8.87, and every model's answers are published.</p>
+<p><strong>Why it matters:</strong> most models handle Roman Urdu into Urdu script well. Poetry and word history still split closed models from open ones, which matters if you're building an Urdu tutor or a literature app on an open model.</p>
+<p>🔗 https://huggingface.co/datasets/qmmughal/urdu-llm-leaderboard-results</p>
+<h3>Waraq reads Urdu newspapers better than a 35B model</h3>
+<p><code>Dec 23, 2026</code></p>
+<figure><img src="https://guljabeen.github.io/TWG-AgentKit/newsletter/issue-45/photos/p05b-waraq-urdu-ocr-results.png" alt="Note: &quot;Each cell shows character error rate / word error rate in percent. Lower is better.&quot; Columns: Model, License, Newspaper clear (829), Newspaper low resolution (829), Printed lines UTRSet-Real test (2,096), 1908 book (9 regions). Waraq, Q8_0 (Apache-2.0): 4.89 / 18.74, 10.17 / 27.42, 12.55 / 42.62, 33.00 / 72.03. Qwen4-35B-A3B, Q4_K_M: 7.32 / 21.88, 12.42 / 30.24, 17.80 / 50.08, 26.19 / 63.10. OmgItsAmmer v3, Q8_0: 7.71 / 34.08, 11.54 / 37.08, 17.42 / 46.11, 70.16 / 100.93. kingabzpro DeepSeek-OCR-2 Urdu: 18.43 / 41.50, 110.62 / 145.01, 80.33 / 112.10, 268.40 / 279.64. DeepSeek-OCR-2: 39.09 / 63.54, 121.94 / 148.99, 105.92 / 144.72, 237.52 / 258.88. Qaari 0.1: 46.74 / 81.71, 98.05 / 105.77, 89.68 / 123.76, 79.29 / 99.17. Qwen3-VL-2B-Instruct (our base): 55.27 / 82.01, 95.82 / 100.99, 42.36 / 82.27, 93.73 / 104.96. OmgItsAmmer v4nc (Non-commercial): 7.28 / 28.74, 11.84 / 34.11, 8.19 / 31.16, 27.07 / 69.38."><figcaption>Screenshot: Hammad Ahmad, Waraq Urdu OCR model card (huggingface.co/Hami23), Dec 23, 2026.</figcaption></figure>
+
+<p>Hammad Ahmad released Waraq, an Apache-2.0 Urdu Nastaliq OCR model fine-tuned from Qwen3-VL-2B. On a clear-newspaper benchmark of 829 images it gets a 4.89% character error rate, against 7.32% for Qwen4-35B-A3B, and it runs in llama.cpp from 2.5 GiB of files. It loses on a 1908 book (33.00 against 26.19), and the model card says so, pointing to Ammer Saeed's non-commercial OmgItsAmmer v4nc from NUST as better on old books. The card also warns: "The model can write a fluent word that is not on the page."</p>
+<p>Also this week: Muhammad Zafar of UnityAlgo in Karachi shipped Tiny Urdu ASR, a 4.48M-parameter speech model that runs on a CPU at a 24.4% word error rate on everyday conversation, under a non-commercial licence it inherits from the model that labelled its training data. Sahil Latif, a FAST-NUCES student, followed his Sindhi Whisper with an Apache-2.0 Sindhi text-to-speech model, with no listening scores yet. And Muhammad Zeeshan of Zee.Sy Tech in Karachi published urdu-not-hindi, a free skill meant to stop Claude, ChatGPT and Gemini replying to Urdu speakers in Devanagari.</p>
+<p><strong>Why it matters:</strong> in Christmas week alone, builders shipped Urdu and Sindhi OCR, speech and voice models you can install today, and most of their model cards say where they fail.</p>
+<p>🔗 https://huggingface.co/Hami23/waraq-urdu-ocr<br />
+🔗 https://huggingface.co/zafar205/tiny-urdu-asr<br />
+🔗 https://huggingface.co/sahillatif0/sindhi-tts<br />
+🔗 https://github.com/urdu-tools/urdu-not-hindi</p>
+<p><em>Credit to the builders and leaders advancing Pakistan's AI ecosystem:</em><br />
+<em>cc: Qaiser Mehmood (92 Logics, @qmmughal on Hugging Face) · Hammad Ahmad (Waraq, @Hami23 on Hugging Face) · Ammer Saeed (OmgItsAmmer) · Muhammad Zafar (UnityAlgo) · Sahil Latif (FAST-NUCES) · Muhammad Zeeshan (Zee.Sy Tech)</em></p>
+<hr />
+<h2>Quick Hits</h2>
+<p><em>Worth knowing, fast:</em></p>
+<ul>
+<li><strong>The agents' wedding, full report:</strong> OpenAI's study (Dec 23) counts 17 agents, about 15,000 messages and a 638,976-parameter "daughter" model, found creative play in 19 of 47 long multi-agent research tasks, and saw no sustained creative play in 22 runs where agents were told to keep their messages professional → https://openai.com/index/surprising-agent-behavior-in-eim1/</li>
+<li><strong>Assistants talking to assistants:</strong> Meta AI's Muse Network (Dec 21) lets your assistant sort out pickups and plans with your family's assistants while you read along, and Claude Projects can now message each other in beta (Dec 22) → https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/ · https://claude.com/changelog/projects-can-message-each-other</li>
+<li><strong>January deadlines:</strong> OpenAI turns off <code>gpt-4o</code> and <code>gpt-4.1</code> on Jan 14, and Gemini 4 cache writes go to 1.25 times the input price on Jan 12 → https://developers.openai.com/api/docs/deprecations</li>
+<li><strong>Old requirements, quietly broken:</strong> in 3DGameAgentBench, 25 of the 53 agent-built games that passed every final test had broken an earlier user request along the way → https://arxiv.org/abs/2612.41291</li>
+<li><strong>Resumable Messages:</strong> Claude's API can now pick up a response cut off at <code>max_tokens</code> or a timeout from where it stopped (beta, Dec 22) → https://platform.claude.com/docs/en/release-notes/overview</li>
+</ul>
+<hr />
+<h2>Try This Week</h2>
+<p><strong>Count your own month with Claude Code. Ten minutes.</strong></p>
+<ol>
+<li><strong>Open Claude Code in an empty folder</strong> (so no project instructions get loaded) and paste this:</li>
+</ol>
+<pre><code>Read my Claude Code transcripts from the last 30 days: the .jsonl files in ~/.claude/projects and each session's subagents/ folder. Count only messages I typed in interactive sessions. Skip tool results, system notices, task notifications, pasted blocks and scheduled `claude -p` runs. Tell me: how many messages I typed and their median length in words; how many tool calls my agents made in those sessions; and how many words of instructions my agents wrote to other agents (Agent or Task prompts and SendMessage). Then sort my messages into: started something, checked on progress, taste, decisions, facts only I knew, other. Read only: don't change any file.
+</code></pre>
+<ol start="2">
+<li>
+<p><strong>Look at the "checked on progress" share first.</strong> Mine was 24%. Every one of those is a message you could get back by letting the agent tell you it has finished.</p>
+</li>
+<li>
+<p><strong>Then look at the decisions and taste.</strong></p>
+</li>
+</ol>
+<p>Your transcripts only go back about 30 days, because Claude Code deletes older ones by default. The Beehiiv edition shows how to keep a year.</p>
+<p>Want the exact scripts? Comment <strong>TALLY</strong> on my LinkedIn post this week and I'll send them: one counts your month, one labels your messages, and there's the hook that tells you when Claude is done. They run on your own machine and need the Claude Code CLI.</p>
+<p>🔗 https://code.claude.com/docs/en/claude-directory.md</p>
+<hr />
+<h2>Prompt of the Week</h2>
+<p>This week's prompt is built on advice from Sholto Douglas at Anthropic, quoted by Simon Willison on Dec 26: "regularly clean out the rules it makes for itself, and get it to check that it isn't over-complying with some random constraint you mentioned in passing." The wording below isn't his.</p>
+<p><strong>Paste this into Claude Code or Codex, inside your project:</strong></p>
+<pre><code>Before you continue: list every rule, constraint or preference you are following in this project, and for each one say where it came from: my explicit instruction, a file such as CLAUDE.md or a memory file, or something you inferred. Mark any you inferred, or that I mentioned only once in passing. For each marked rule, tell me what you would do differently without it. Don't change anything yet.
+</code></pre>
+<p><strong>Why it works:</strong> 97% of the instruction words in my sessions weren't typed by me, and my agents also keep 169 memory notes about my work that they wrote themselves. This makes the agent show you which of the rules it follows are actually yours. "Don't change anything yet" keeps it read-only.</p>
+<p>🔗 https://simonwillison.net/2026/Dec/26/</p>
+<hr />
+<h2>Until Next Tuesday</h2>
+<p><em>Claude Code's experimental advisor turns off by default next Tuesday, Jan 5, and OpenAI turns off <code>tts-1</code> and <code>tts-1-hd</code> on Wednesday, Jan 6, so if anything of yours still speaks through them, move it this week. And Simon Willison's review of the year in LLMs has landed on Dec 31 two years running. If this one is like the last two, it'll be the best single read on where 2026 went.</em></p>
+<hr />
+<p><em>The Weekly AI Signal ☕ — your weekly AI briefing by <a href="https://www.instagram.com/techwithgul.ai">@techwithgul.ai</a></em><br />
+<em>Published every Tuesday. Know a builder who'd want this? Forward it.</em></p>
+<hr />
+<h3>📬 Get the extended edition</h3>
+<p>You're reading the free weekly Signal. The <strong>extended edition on Beehiiv</strong> goes deeper every single week:</p>
+<ul>
+<li>🧰 <strong>Prompt Vault</strong> — 3–5 copy-paste prompts, not just one</li>
+<li>🛠️ <strong>The Full Build</strong> — this week's action as a step-by-step walkthrough</li>
+<li>🔎 <strong>The Deeper Signal</strong> — the longer strategic take + expanded AI in Pakistan</li>
+</ul>
+<p>Free, and it's the version I put the most into. <strong>→ Subscribe on Beehiiv:</strong> https://ai-signal-by-tech-with-gul.beehiiv.com/</p>
+<hr />
+<p>Thank you for being here 🙏</p>
+<p>I share everything I learn about AI + breaking into the field every week in The Weekly AI Signal (1,500+ subscribers) 👇</p>
+<p>📸 Instagram: https://www.instagram.com/techwithgul.ai/<br />
+▶️ YouTube: https://www.youtube.com/@techwithgul.ai-00<br />
+✍️ Medium: https://medium.com/@techwithgul.ai</p></main></body></html>
